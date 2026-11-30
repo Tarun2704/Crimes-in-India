@@ -16,13 +16,17 @@ app = dash.Dash(__name__)
 app.layout = html.Div([
 
     dcc.Location(id='url', refresh=False),
-    html.H1("Data Visualization Project", style={'text-align': 'center','color':'white','backgroundColor':'black'}),
-    html.H2("Analysis on various crimes in India", style={'text-align': 'center','color':'white','backgroundColor':'black'}),
-    html.P(dcc.Link('Go to page-1', href='/page-1'),style={'text-align':'center','color':'white'}),
-    html.P(dcc.Link('Go to page-2', href='/page-2'),style={'text-align':'center','color':'white'}),
-    html.Div(id='Page-content'),
-    html.H3("Done by Tarun and Hafiz", style={'text-align':'right','color':'white','backgroundColor':'black','font-size':'120%'}),
-])
+    html.Div([
+        html.H1("Crimes in India", style={'text-align': 'center', 'color': 'white', 'font-size': '42px', 'font-weight': 'normal', 'margin': '0'}),
+        html.H2("Analysis of crimes reported 2001-2014", style={'text-align': 'center', 'color': '#CBD5E1', 'font-size': '22px', 'font-weight': 'normal', 'margin': '16px 0 0'}),
+    ], style={'height': '171px', 'box-sizing': 'border-box', 'backgroundColor': '#1E3A8A', 'display': 'flex', 'flexDirection': 'column', 'justifyContent': 'center'}),
+    html.Div([
+        html.P(dcc.Link('Go to page-1', href='/page-1', style={'display': 'inline-block', 'box-sizing': 'border-box', 'height': '49px', 'padding': '14px 29px', 'border-radius': '25px', 'backgroundColor': '#F97316', 'color': 'white', 'font-size': '18px', 'line-height': '21px', 'text-decoration': 'none'}), style={'margin': '0'}),
+        html.P(dcc.Link('Go to page-2', href='/page-2', style={'display': 'inline-block', 'box-sizing': 'border-box', 'height': '49px', 'padding': '14px 29px', 'border-radius': '25px', 'backgroundColor': '#F97316', 'color': 'white', 'font-size': '18px', 'line-height': '21px', 'text-decoration': 'none'}), style={'margin': '0'}),
+    ], style={'display': 'flex', 'justifyContent': 'center', 'alignItems': 'center', 'gap': '19px', 'padding': '29px 0 31px', 'backgroundColor': '#F8FAFC'}),
+    html.Div(id='Page-content', style={'backgroundColor': '#F8FAFC', 'flex': '1 0 auto'}),
+    html.H3("Done by Tarun and Hafiz", style={'text-align': 'right', 'color': '#CBD5E1', 'backgroundColor': '#0F172A', 'font-size': '16px', 'font-weight': 'normal', 'height': '50px', 'line-height': '50px', 'box-sizing': 'border-box', 'padding-right': '60px', 'margin': '0', 'flex-shrink': '0'}),
+], style={'minHeight': '100vh', 'display': 'flex', 'flexDirection': 'column', 'backgroundColor': '#F8FAFC'})
 # ------------------------------------------------------------------------------
 # Data manipulation to produce each graphs
 df=pd.read_csv(r'E:/Sem-4/Data Visualization Lab/crime/01_District_wise_crimes_committed_IPC_2001_2012.csv')
